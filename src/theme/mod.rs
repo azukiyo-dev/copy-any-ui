@@ -507,3 +507,27 @@ fn map_radius(system: &DesignSystem) -> Radius {
         })
         .unwrap_or(Radius { rem: 0.625, source: Source::Default })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::resolve_design;
+
+    fn light(colors: &str) -> ModeTheme {
+        let file = format!(
+            "---\nversion: alpha\nname: Test\ncolors:\n  primary: \"#533afd\"\n  canvas: \"#ffffff\"\n  ink: \"#0d253d\"\n{colors}---\n\n## Overview\nA test.\n"
+        );
+        map_theme(&resolve_design(&file, None).system).light
+    }
+
+    #[test]
+    fn takes_the_field_border_from_its_own_token() {
+        for name in ["hairline-input", "field-border", "hairline-field"] {
+            let theme = light(&format!(
+                "  hairline: \"#e3e8ee\"\n  hairline-strong: \"#c3c9d1\"\n  {name}: \"#a8c3de\"\n"
+            ));
+            assert_eq!(theme.get("input").source, Source::Token(format!("colors.{name}")));
+            assert_eq!(theme.get("border").source, Source::Token("colors.hairline".into()));
+        }
+    }
+}

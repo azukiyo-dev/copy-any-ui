@@ -92,7 +92,16 @@ pub const BASE: Names = Names {
     ],
     destructive: &["destructive", "error", "danger", "semantic-error", "critical", "accent-red", "red"],
     border: &["border", "hairline", "divider", "outline", "stroke", "hairline-soft", "border-subtle", "line"],
-    input: &["input", "input-border", "hairline-strong", "border-strong", "outline-strong"],
+    input: &[
+        "input",
+        "input-border",
+        "hairline-input",
+        "field-border",
+        "hairline-field",
+        "hairline-strong",
+        "border-strong",
+        "outline-strong",
+    ],
     ring: &["ring", "focus", "focus-ring", "outline-focus"],
     sidebar: &["sidebar", "surface-sidebar", "nav", "surface-nav"],
 };
